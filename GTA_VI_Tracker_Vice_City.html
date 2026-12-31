@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA VI — 100% Tracker</title>
+<style>
+:root{
+ --bg:#080b18;--panel:rgba(17,21,42,.88);--line:rgba(255,111,190,.28);
+ --text:#f7f3ff;--muted:#b9b4d0;--pink:#ff63b8;--cyan:#5beaff;--lime:#c8f36a;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Arial,Helvetica,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 5%,rgba(255,70,153,.28),transparent 35%),
+ radial-gradient(ellipse at 95% 45%,rgba(30,194,255,.13),transparent 32%),
+ linear-gradient(160deg,#17102e 0%,#090d20 46%,#07111d 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(rgba(117,190,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(117,190,255,.08) 1px,transparent 1px);
+ background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.sunset{position:fixed;z-index:-1;top:75px;left:50%;transform:translateX(-50%);width:min(72vw,520px);aspect-ratio:1;border-radius:50%;
+ background:linear-gradient(180deg,#ffb2b4 0%,#ff5db5 48%,#8d4bdf 100%);
+ box-shadow:0 0 70px #ff4ca866,0 0 150px #7e4bff44;opacity:.22;overflow:hidden}
+.sunset:after{content:"";position:absolute;inset:48% 0 0;background:repeating-linear-gradient(to bottom,transparent 0 12px,#17102e 13px 18px)}
+.hero{position:relative;text-align:center;padding:46px 16px 30px;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;top:14px;width:110px;height:150px;opacity:.65;pointer-events:none}
+.hero:before{left:-15px;background:linear-gradient(140deg,transparent 44%,#07121b 45% 49%,transparent 50%),linear-gradient(30deg,transparent 44%,#07121b 45% 49%,transparent 50%);transform:rotate(-18deg)}
+.hero:after{right:-15px;background:linear-gradient(140deg,transparent 44%,#07121b 45% 49%,transparent 50%),linear-gradient(30deg,transparent 44%,#07121b 45% 49%,transparent 50%);transform:scaleX(-1) rotate(-18deg)}
+.kicker{font-size:.7rem;letter-spacing:.2em;color:var(--cyan);font-weight:bold}
+h1{font-size:clamp(3.1rem,12vw,6rem);line-height:.9;letter-spacing:-.08em;margin:19px 0 10px;text-shadow:0 3px 0 #7b2c8e,0 0 28px #ff5db566}
+h1 span{color:var(--pink)}h1 small{display:block;font-size:.22em;letter-spacing:.35em;margin-top:18px;color:var(--cyan);text-shadow:0 0 14px #5beaff99}
+.hero p{color:#d5cbe9;margin:18px auto 0;max-width:560px}
+main{width:min(920px,calc(100% - 26px));margin:0 auto 50px;position:relative}
+.panel,.notice,.category{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);box-shadow:0 14px 40px #0005}
+.panel{padding:18px;margin-bottom:15px}
+.progress-head{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.eyebrow,.section-title{font-size:.72rem;letter-spacing:.16em;color:var(--cyan);font-weight:800}
+.percent{display:block;color:var(--lime);font-size:2.8rem;font-weight:900;line-height:1.1;text-shadow:0 0 20px #c8f36655}
+#fraction{font-size:.82rem;color:var(--muted)}
+.track{height:12px;background:#28213d;border-radius:20px;overflow:hidden;margin:14px 0}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),#9b7aff,var(--cyan));box-shadow:0 0 15px #ff63b8;transition:width .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stats div{background:#0b1022;border:1px solid #343050;border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;color:var(--pink);font-size:1.35rem}.stats span{color:var(--muted);font-size:.72rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+input[type=search]{flex:1;min-width:170px;background:#090e20;border:1px solid #514067;border-radius:10px;color:white;padding:11px;font-size:1rem}
+button{border:1px solid #654b79;border-radius:10px;padding:10px 12px;background:#211a38;color:white;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}button.active,button.accent{background:linear-gradient(110deg,#ff5eae,#9c69ed);border:0}
+.notice{padding:14px 16px;margin-bottom:25px}.notice b{color:var(--pink)}.notice p{font-size:.83rem;color:var(--muted);margin:5px 0 0}
+.section-title{display:flex;justify-content:space-between;margin:20px 4px 10px}
+.category{overflow:hidden;margin:12px 0}
+.cathead{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(100deg,#382044aa,#17253aaa);gap:10px}
+.cathead h2{font-size:1rem;margin:0}.cathead span{font-size:.78rem;color:var(--cyan);white-space:nowrap}
+.tasks{padding:7px 12px}
+.task{display:flex;align-items:flex-start;gap:11px;padding:12px 8px;border-bottom:1px solid #ffffff12;cursor:pointer}
+.task:last-child{border:0}
+.task input{appearance:none;flex:0 0 21px;width:21px;height:21px;border:2px solid #b17db2;border-radius:6px;margin:1px 0 0;cursor:pointer}
+.task input:checked{background:var(--lime);border-color:var(--lime)}
+.task input:checked:after{content:"✓";display:block;text-align:center;color:#14200d;font-weight:bold;line-height:17px}
+.task strong{display:block;font-size:.94rem}.task small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+.task.done strong{text-decoration:line-through;color:#9da991}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+footer{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.75rem;padding:22px 4px}
+footer button{font-size:.75rem;background:transparent}
+@media(min-width:680px){.tasks{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}}
+@media(max-width:500px){.hero{padding-top:38px}.panel{padding:14px}.actions button{flex:1}.percent{font-size:2.4rem}footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="sunset"></div>
+<header class="hero">
+ <div class="kicker">VICE CITY • LEONIDA • TON CARNET DE COMPLÉTION</div>
+ <h1>GTA <span>VI</span><small>100% TRACKER</small></h1>
+ <p>Ton carnet de route pour suivre chaque objectif vers la complétion totale.</p>
+</header>
+<main>
+<section class="panel">
+ <div class="progress-head"><div><div class="eyebrow">PROGRESSION PERSONNELLE</div><strong class="percent" id="percent">0%</strong></div><span id="fraction">0 / 0 objectifs</span></div>
+ <div class="track"><div id="fill"></div></div>
+ <div class="stats"><div><b id="completed">0</b><span>Terminés</span></div><div><b id="remaining">0</b><span>Restants</span></div><div><b id="categories">0</b><span>Catégories</span></div></div>
+ <div class="actions"><input id="search" type="search" placeholder="Rechercher un objectif…"><button id="all" class="active">Tout afficher</button><button id="left">Restants</button><button id="export" class="accent">Exporter</button></div>
+</section>
+<section class="notice"><b>À savoir</b><p>Cette checklist est un outil personnel. Vérifie les objectifs et les compteurs exacts dans le menu de progression du jeu : les informations peuvent évoluer.</p></section>
+<div class="section-title"><span>CHECKLIST</span><span id="shown"></span></div>
+<div id="list"></div>
+<footer><span>GTA VI • 100% TRACKER</span><button id="reset">Réinitialiser la progression</button></footer>
+</main>
+<script>
+const groups=[
+{title:"Histoire & missions",items:[["Terminer l'histoire principale","Finir toutes les missions principales."],["Compléter les missions secondaires","Valider les missions facultatives."],["Terminer les missions de rencontre","Valider les rencontres et leurs suites."],["Terminer les missions de gangs","Vérifier le compteur des opérations de gangs."],["Terminer les braquages","Compléter les braquages disponibles."],["Terminer les missions de prêts sur salaire","Valider toutes les missions de cette série."],["Compléter les casses de commerces","Atteindre le total demandé par le jeu."],["Compléter les petits braquages","Atteindre le total demandé par le jeu."],["Terminer les tâches facultatives","Valider les activités suivies par le jeu."]]},
+{title:"Collectibles & exploration",items:[["Compléter les collections","Trouver tous les objets des collections suivies."],["Trouver les cartes à collectionner","Valider les collections de cartes."],["Scanner les lieux WAiNK","Atteindre le compteur affiché dans le jeu."],["Trouver les découvertes sous-marines","Explorer les zones sous-marines."],["Trouver magazines, livres et BD","Compléter la collection de publications."],["Compléter les méditations","Valider les séances ou lieux de méditation."],["Trouver les flamants roses","Atteindre le seuil de collectibles demandé."],["Débloquer les playlists secrètes","Découvrir les playlists cachées."],["Découvrir les styles","Débloquer les styles et variantes suivis."]]},
+{title:"Courses & défis",items:[["Gagner les courses","Valider les courses requises."],["Obtenir les médailles d'or en course","Obtenir les médailles demandées."],["Obtenir les médailles d'or au stand de tir","Réussir les épreuves de tir."],["Terminer les épreuves de drones","Valider les contre-la-montre."],["Réussir les cascades","Atteindre le compteur de cascades."],["Compléter les défis","Atteindre le total demandé."],["Terminer les listes de chasse","Valider les listes de chasse disponibles."]]},
+{title:"Loisirs & activités",items:[["Jouer aux jeux vidéo","Découvrir et terminer les jeux requis."],["Gagner au billard","Battre le nombre d'adversaires requis."],["Jouer au mini-golf","Visiter les parcours nécessaires."],["Réussir les paniers de basket","Atteindre le compteur de paniers."],["Terminer les activités sportives","Valider les activités sportives suivies."]]},
+{title:"Véhicules, armes & animaux",items:[["Découvrir les modèles de véhicules","Scanner ou trouver les modèles requis."],["Découvrir les armes","Trouver les modèles d'armes suivis."],["Étudier les animaux","Observer et identifier les espèces requises."],["Compléter les ventes de véhicules","Atteindre l'objectif de ventes affiché."],["Compléter les ventes de marchandises","Vérifier les compteurs correspondants en jeu."]]},
+{title:"Dernière vérification",items:[["Vérifier les statistiques de complétion","Comparer chaque catégorie au menu Progression."],["Revisiter les objectifs manquants","Terminer chaque compteur incomplet."],["Confirmer le 100 % dans le jeu","Vérifier que le jeu affiche bien 100 %."]]}
+];
+const KEY="gta6-vice-city-checklist-v1";let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let filter="all";const $=id=>document.getElementById(id);
+function render(){const q=$("search").value.toLocaleLowerCase("fr").trim();let total=0,done=0;groups.forEach((g,gi)=>g.items.forEach((t,ti)=>{total++;if(saved[gi+"-"+ti])done++}));
+ $("percent").textContent=Math.round(done/total*100)+"%";$("fraction").textContent=done+" / "+total+" objectifs";$("completed").textContent=done;$("remaining").textContent=total-done;$("categories").textContent=groups.length;$("fill").style.width=(done/total*100)+"%";
+ const root=$("list");root.innerHTML="";let shown=0;
+ groups.forEach((g,gi)=>{const entries=g.items.map((t,ti)=>({t,ti,key:gi+"-"+ti})).filter(x=>(filter!=="left"||!saved[x.key])&&(!q||(x.t[0]+" "+x.t[1]).toLocaleLowerCase("fr").includes(q)));if(!entries.length)return;shown+=entries.length;
+ const sec=document.createElement("section");sec.className="category";const head=document.createElement("div");head.className="cathead";const h=document.createElement("h2");h.textContent=g.title;const count=document.createElement("span");count.textContent=g.items.filter((_,ti)=>saved[gi+"-"+ti]).length+" / "+g.items.length;head.append(h,count);sec.append(head);
+ const tasks=document.createElement("div");tasks.className="tasks";entries.forEach(({t,key})=>{const label=document.createElement("label");label.className="task"+(saved[key]?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!saved[key];cb.addEventListener("change",()=>{saved[key]=cb.checked;localStorage.setItem(KEY,JSON.stringify(saved));render()});const words=document.createElement("span");const strong=document.createElement("strong");strong.textContent=t[0];const small=document.createElement("small");small.textContent=t[1];words.append(strong,small);label.append(cb,words);tasks.append(label)});sec.append(tasks);root.append(sec)});
+ $("shown").textContent=shown+" affichés";if(!shown){const e=document.createElement("div");e.className="empty";e.textContent="Aucun objectif trouvé.";root.append(e)}
+}
+$("search").addEventListener("input",render);$("all").onclick=()=>{filter="all";$("all").classList.add("active");$("left").classList.remove("active");render()};$("left").onclick=()=>{filter="left";$("left").classList.add("active");$("all").classList.remove("active");render()};
+$("reset").onclick=()=>{if(confirm("Tout décocher ?")){saved={};localStorage.setItem(KEY,"{}");render()}};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(saved,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="progression-gta-vi.json";a.click();URL.revokeObjectURL(a.href)};
+render();
+</script>
+</body>
+</html>
